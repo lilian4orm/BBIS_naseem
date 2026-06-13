@@ -96,7 +96,7 @@ class _QRViewExampleState extends State<QRViewExample> {
     log('${DateTime.now().toIso8601String()}_onPermissionSet $p');
     if (!p) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('الرجاء اعطاء صلاحية الدخول')),
+        SnackBar(content: Text('camera_permission_required'.tr)),
       );
     }
   }

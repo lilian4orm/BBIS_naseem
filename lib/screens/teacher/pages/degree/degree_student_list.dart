@@ -42,8 +42,8 @@ class _DegreeStudentListState extends State<DegreeStudentList> {
                 child: EmptyWidget(
                   image: null,
                   packageImage: PackageImage.Image_4,
-                  title: 'الدرجات',
-                  subTitle: 'لايوجد طلاب',
+                  title: 'degrees'.tr,
+                  subTitle: 'no_students'.tr,
                   titleTextStyle: const TextStyle(
                     fontSize: 22,
                     color: Color(0xff9da9c7),
@@ -166,7 +166,7 @@ Container _content(Map data, TextEditingController textEdit, int maxDegree) {
             decoration: InputDecoration(
                 contentPadding:
                     const EdgeInsets.symmetric(vertical: 12.0, horizontal: 5),
-                hintText: "الدرجة",
+                hintText: "degree".tr,
                 errorStyle: const TextStyle(color: MyColor.grayDark),
                 fillColor: Colors.transparent,
                 border: OutlineInputBorder(
@@ -192,10 +192,10 @@ Container _content(Map data, TextEditingController textEdit, int maxDegree) {
                 ),
             validator: (value) {
               if (value!.length > 3) {
-                return "الرقم كبير";
+                return "number_too_large".tr;
               } else if (value.isNotEmpty) {
                 if (int.parse(value.removeAllWhitespace) > maxDegree) {
-                  return "الرقم كبير";
+                  return "number_too_large".tr;
                 } else {
                   return null;
                 }

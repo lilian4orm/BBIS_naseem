@@ -175,7 +175,7 @@ class _DegreeChoiceState extends State<DegreeChoice> {
                       "class_school": _classSchool,
                       "subject_id": _notificationSubject,
                     };
-                    EasyLoading.show(status: "جار جلب البيانات");
+                    EasyLoading.show(status: "fetching_data".tr);
                     final res =
                         await DegreeTeacherAPI().getStudentListDegrees(data);
                     Get.to(() => DegreeStudentList(

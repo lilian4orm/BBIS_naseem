@@ -303,7 +303,7 @@ class _NotificationTeacherAllState extends State<NotificationTeacherAll> {
         onPressed: () {
           Get.to(() => const NotificationAdd());
         },
-        tooltip: "اضافة اشعار",
+        tooltip: "add_notification".tr,
         backgroundColor: MyColor.purple,
         child: const Icon(
           LineIcons.bell,

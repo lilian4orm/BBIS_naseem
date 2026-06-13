@@ -36,7 +36,7 @@ class _ShowStudentAnswersState extends State<ShowStudentAnswers> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: myAppBar("اجوبة الواجب البيتي"),
+      appBar: myAppBar("homework_answers".tr),
       body: GetBuilder<TeacherHomeworkAnswersProvider>(
         builder: (val) {
           return val.isLoading
@@ -48,8 +48,8 @@ class _ShowStudentAnswersState extends State<ShowStudentAnswers> {
                   child: EmptyWidget(
                       image: null,
                       packageImage: PackageImage.Image_3,
-                      title: 'لاتوجد اجوبة',
-                      subTitle: 'لم يتم اضافة اي اجابة بعد',
+                      title: 'no_answers'.tr,
+                      subTitle: 'no_answers_added'.tr,
                       titleTextStyle: const TextStyle(
                         fontSize: 22,
                         color: Color(0xff9da9c7),

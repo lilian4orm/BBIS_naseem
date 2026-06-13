@@ -14,8 +14,7 @@ class HomeworkStudentAnswerShow extends StatefulWidget {
   final Map data;
   final String contentUrl;
   const HomeworkStudentAnswerShow(
-      {Key? key, required this.data, required this.contentUrl})
-      : super(key: key);
+      {super.key, required this.data, required this.contentUrl});
 
   @override
   _HomeworkStudentAnswerShowState createState() =>
@@ -30,7 +29,7 @@ class _HomeworkStudentAnswerShowState extends State<HomeworkStudentAnswerShow> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: myAppBar("اجابة طالب"),
+      appBar: myAppBar("student_answer".tr),
       body: Column(
         children: [
           Expanded(
@@ -66,13 +65,8 @@ class _HomeworkStudentAnswerShowState extends State<HomeworkStudentAnswerShow> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           const Text("الصف: "),
-                          Text(widget.data['homework_answers_student']
-                                      ['account_division_current']['class_name']
-                                  .toString() +
-                              " - " +
-                              widget.data['homework_answers_student']
-                                      ['account_division_current']['leader']
-                                  .toString()),
+                          Text(
+                              "${widget.data['homework_answers_student']['account_division_current']['class_name']} - ${widget.data['homework_answers_student']['account_division_current']['leader']}"),
                         ],
                       ),
                     ],
@@ -108,16 +102,16 @@ class _HomeworkStudentAnswerShowState extends State<HomeworkStudentAnswerShow> {
             child: Center(
               child: MaterialButton(
                 color: MyColor.purple,
-                child: const Text(
-                  "تصحيح الاجابة",
-                  style: TextStyle(fontSize: 20, color: MyColor.yellow),
-                ),
                 textColor: MyColor.yellow,
                 // colo
                 // valueColor: MyColor.yellow,
                 // successColor: MyColor.purple,
                 // controller: _btnController,
                 onPressed: _show,
+                child: Text(
+                  "correct_answer".tr,
+                  style: const TextStyle(fontSize: 20, color: MyColor.yellow),
+                ),
               ),
             ),
           )
@@ -128,39 +122,39 @@ class _HomeworkStudentAnswerShowState extends State<HomeworkStudentAnswerShow> {
 
   _show() {
     Get.defaultDialog(
-        title: "تصحيح اجابة طالب",
+        title: "correct_student_answer".tr,
         content: GetBuilder<SelectSwitchProvider>(builder: (val) {
           return Column(
             children: [
               Row(
                 children: [
                   Radio(
-                    fillColor: MaterialStateColor.resolveWith(
+                    fillColor: WidgetStateColor.resolveWith(
                         (states) => MyColor.purple),
-                    focusColor: MaterialStateColor.resolveWith(
+                    focusColor: WidgetStateColor.resolveWith(
                         (states) => MyColor.purple),
                     value: 1,
                     groupValue: val.radioValue,
                     onChanged: val.change,
                   ),
-                  const Text("صح"),
+                  Text("correct".tr),
                 ],
               ),
               Row(
                 children: [
                   Radio(
-                    fillColor: MaterialStateColor.resolveWith(
+                    fillColor: WidgetStateColor.resolveWith(
                         (states) => MyColor.purple),
-                    focusColor: MaterialStateColor.resolveWith(
+                    focusColor: WidgetStateColor.resolveWith(
                         (states) => MyColor.purple),
                     value: 0,
                     groupValue: val.radioValue,
                     onChanged: val.change,
                   ),
-                  const Text("خطأ"),
+                  Text("wrong".tr),
                 ],
               ),
-              const Text("ملاحظات حول الاجابة"),
+              Text("answer_notes".tr),
               TextFormField(
                 controller: note,
                 maxLines: 3,
@@ -170,7 +164,7 @@ class _HomeworkStudentAnswerShowState extends State<HomeworkStudentAnswerShow> {
                 ),
                 decoration: InputDecoration(
                     contentPadding: const EdgeInsets.symmetric(vertical: 12.0),
-                    hintText: "الملاحظات",
+                    hintText: "notes".tr,
                     errorStyle: const TextStyle(color: MyColor.grayDark),
                     fillColor: Colors.transparent,
                     border: OutlineInputBorder(
@@ -200,15 +194,15 @@ class _HomeworkStudentAnswerShowState extends State<HomeworkStudentAnswerShow> {
         }),
         confirm: RoundedLoadingButton(
           color: MyColor.purple,
-          child: const Text(
-            "اضافة",
-            style: TextStyle(fontSize: 20, color: MyColor.yellow),
-          ),
           valueColor: MyColor.yellow,
           successColor: MyColor.purple,
           controller: _btnController,
           onPressed: _send,
           borderRadius: 10,
+          child: Text(
+            "add".tr,
+            style: const TextStyle(fontSize: 20, color: MyColor.yellow),
+          ),
         ));
   }
 
@@ -216,17 +210,17 @@ class _HomeworkStudentAnswerShowState extends State<HomeworkStudentAnswerShow> {
     int? isCorrect = Get.put(SelectSwitchProvider()).radioValue;
     if (isCorrect == 0) {
     } else if (isCorrect == 1) {}
-    Map _data = {
+    Map data = {
       "isCorrect": isCorrect == 0 ? false : true,
       "note": note.text,
       "homework_id": widget.data['_id']
     };
-    NotificationsAPI().addCorrect(_data).then((res) {
+    NotificationsAPI().addCorrect(data).then((res) {
       Get.back();
       if (!res['error']) {
-        EasyLoading.showSuccess("تم تصحيح الاجابة");
+        EasyLoading.showSuccess("answer_corrected".tr);
       } else {
-        EasyLoading.showError("يوجد خطأ ما");
+        EasyLoading.showError("error_occurred".tr);
       }
     });
   }

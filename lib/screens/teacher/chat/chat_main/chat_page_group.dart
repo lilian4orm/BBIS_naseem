@@ -1,12 +1,16 @@
+import 'package:dio/dio.dart' as dio;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:http_parser/http_parser.dart';
 import 'package:image_picker/image_picker.dart';
 // import 'package:images_picker/images_picker.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:logger/logger.dart';
 import 'package:mime/mime.dart';
+import 'package:uuid/uuid.dart';
+
 import '../../../../api_connection/teacher/chat/api_add_files_chat.dart';
 import '../../../../api_connection/teacher/chat/api_chat_group_list.dart';
 import '../../../../provider/auth_provider.dart';
@@ -15,19 +19,15 @@ import '../../../../provider/teacher/chat/chat_all_list_items.dart';
 import '../../../../provider/teacher/chat/chat_message.dart';
 import '../../../../provider/teacher/chat/chat_socket.dart';
 import '../../../../static_files/common_function.dart';
-import '../../../../static_files/my_group_static_files.dart';
 import '../../../../static_files/my_color.dart';
+import '../../../../static_files/my_group_static_files.dart';
 import '../../../../static_files/my_times.dart';
-import 'package:uuid/uuid.dart';
-import 'package:dio/dio.dart' as dio;
-import 'package:http_parser/http_parser.dart';
 
 class ChatPageGroup extends StatefulWidget {
   final Map userInfo;
   final String contentUrl;
   const ChatPageGroup(
-      {Key? key, required this.userInfo, required this.contentUrl})
-      : super(key: key);
+      {super.key, required this.userInfo, required this.contentUrl});
 
   @override
   State<ChatPageGroup> createState() => _ChatPageGroupState();
@@ -43,7 +43,7 @@ class _ChatPageGroupState extends State<ChatPageGroup>
 
   int page = 0;
   _getChatOfStudent() {
-    EasyLoading.show(status: "جار جلب البيانات");
+    EasyLoading.show(status: "fetching_data".tr);
     ChatGroupListAPI().getChatOfGroup(widget.userInfo['_id'], page).then((res) {
       Logger().i(res);
       EasyLoading.dismiss();
@@ -368,7 +368,7 @@ class _ChatPageGroupState extends State<ChatPageGroup>
                       decoration: InputDecoration(
                           contentPadding: const EdgeInsets.symmetric(
                               vertical: 12.0, horizontal: 12),
-                          hintText: "اكتب هنا",
+                          hintText: "write_here".tr,
                           errorStyle: const TextStyle(color: MyColor.grayDark),
                           fillColor: MyColor.grayDark.withOpacity(0.05),
                           border: OutlineInputBorder(
@@ -590,7 +590,7 @@ class _ChatPageGroupState extends State<ChatPageGroup>
           context: context,
           builder: (BuildContext context) {
             return AlertDialog(
-              title: const Text("خطا في اختيار الملف"),
+              title: Text("file_selection_error".tr),
               content: const Text("يرجى اختيار ملف pdf و ليس صورة"),
               actions: <Widget>[
                 TextButton(
@@ -643,9 +643,9 @@ class _ChatPageGroupState extends State<ChatPageGroup>
 Widget _onlineWidgetCheck(Map online, String id) {
   if (online.isNotEmpty) {
     if (online['isOnline'] && online['id'] == id) {
-      return const Text(
-        "نشط",
-        style: TextStyle(fontSize: 10),
+      return Text(
+        "active".tr,
+        style: const TextStyle(fontSize: 10),
       );
     } else {
       return Text(

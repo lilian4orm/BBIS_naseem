@@ -77,7 +77,7 @@ class _NotificationHomeworkState extends State<NotificationHomework> {
     initFunction();
     _scrollController.addListener(() {
       if (_scrollController.position.pixels == _scrollController.position.maxScrollExtent) {
-        EasyLoading.show(status: "جار جلب البيانات");
+        EasyLoading.show(status: "fetching_data".tr);
         page++;
         initFunction();
       }
@@ -90,9 +90,9 @@ class _NotificationHomeworkState extends State<NotificationHomework> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: MyColor.yellow,
-        title: const Text(
-          "الواجب البيتي",
-          style: TextStyle(color: MyColor.purple),
+        title: Text(
+          "homework".tr,
+          style: const TextStyle(color: MyColor.purple),
         ),
         centerTitle: true,
         iconTheme: const IconThemeData(
@@ -112,7 +112,7 @@ class _NotificationHomeworkState extends State<NotificationHomework> {
                 }
                 page = 0;
                 val.remove();
-                EasyLoading.show(status: "جار جلب البيانات");
+                EasyLoading.show(status: "fetching_data".tr);
                 initFunction();
               },
               icon: val.isRead == null
@@ -131,8 +131,8 @@ class _NotificationHomeworkState extends State<NotificationHomework> {
               ? EmptyWidget(
             image: null,
             packageImage: PackageImage.Image_1,
-            title: 'لاتوجد اشعارات',
-            subTitle: 'لم يتم اضافة اشعار خاص بك',
+            title: 'no_notifications'.tr,
+            subTitle: 'no_notifications_added'.tr,
             titleTextStyle: const TextStyle(
               fontSize: 22,
               color: Color(0xff9da9c7),
@@ -196,10 +196,10 @@ class _NotificationHomeworkState extends State<NotificationHomework> {
                             },
                             onLongPress: val.data[indexes]['notifications_sender']['_id'] !=_mainDataGetProvider.mainData['account']['_id'] ?null: (){
                               Get.defaultDialog(
-                                title: "حذف اشعار",
+                                title: "delete_notification".tr,
                                 titleStyle: const TextStyle(color: MyColor.red),
-                                content: Text("هل انت متأكد من عملية حذف ال${val.data[indexes]['notifications_type']}؟"),
-                                textConfirm: "حذف",
+                                content: Text("delete_notification_confirm".tr),
+                                textConfirm: "delete".tr,
                                 confirmTextColor: MyColor.white0,
                                 onConfirm: (){
                                   Map _data = {
@@ -211,7 +211,7 @@ class _NotificationHomeworkState extends State<NotificationHomework> {
                                     Get.back();
                                   });
                                 },
-                                textCancel: "الغاء",
+                                textCancel: "cancel".tr,
                                 cancelTextColor: MyColor.purple,
                               );
                             },
@@ -225,7 +225,7 @@ class _NotificationHomeworkState extends State<NotificationHomework> {
         onPressed: () {
           Get.to(() => const NotificationAdd());
         },
-        tooltip: "اضافة اشعار",
+        tooltip: "add_notification".tr,
         backgroundColor: MyColor.purple,
         child: const Icon(
           LineIcons.bell,
