@@ -1,7 +1,9 @@
 import 'dart:async';
+
+import 'package:dio/dio.dart' as dio;
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
-import 'package:dio/dio.dart' as dio;
+
 import '../../provider/auth_provider.dart';
 import '../../provider/teacher/provider_notification.dart';
 import '../../static_files/my_color.dart';

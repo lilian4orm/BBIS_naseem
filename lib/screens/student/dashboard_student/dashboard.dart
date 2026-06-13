@@ -1,5 +1,7 @@
+import 'package:BBInaseem/features/streaming/student/views/active_streams_screen.dart';
 import 'package:BBInaseem/main.dart';
 import 'package:BBInaseem/screens/student/dashboard_student/food_schedule.dart';
+import 'package:BBInaseem/screens/student/dashboard_student/monthly_message.dart';
 import 'package:auto_size_text_pk/auto_size_text_pk.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:card_swiper/card_swiper.dart';
@@ -8,7 +10,7 @@ import 'package:flutter_app_badger/flutter_app_badger.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:BBInaseem/screens/student/dashboard_student/monthly_message.dart';
+
 import '../../../api_connection/student/api_dashboard_data.dart';
 import '../../../api_connection/student/api_notification.dart';
 import '../../../provider/auth_provider.dart';
@@ -349,6 +351,11 @@ class DashboardState extends State<Dashboard>
                                 const ChatMain(),
                                 val.mainData['account']['school']
                                     ['school_features']['features_chat']),
+                            _gridContainer(
+                                "Live Lessons",
+                                "assets/img/dashboard/live.png",
+                                const ActiveStreamsScreen(),
+                                true),
                           ],
                         ),
                       );

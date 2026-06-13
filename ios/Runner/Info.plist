@@ -31,17 +31,17 @@
 		<key>LSRequiresIPhoneOS</key>
 		<true/>
 		<key>NSCameraUsageDescription</key>
-		<string>Need camera access for uploading images</string>
-		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-		<string>This app needs access to location.</string>
-		<key>NSLocationAlwaysUsageDescription</key>
-		<string>Your location is required for you to follow your child's moves</string>
-		<key>NSLocationUsageDescription</key>
-		<string>Older devices need location.</string>
-		<key>NSLocationWhenInUseUsageDescription</key>
-		<string>Your location is required for you to follow your child's moves</string>
-		<key>NSMicrophoneUsageDescription</key>
-		<string>Need microphone access for uploading videos</string>
+	<string>Need camera access for uploading images and live streaming</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>This app needs access to location.</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>Your location is required for you to follow your child's moves</string>
+	<key>NSLocationUsageDescription</key>
+	<string>Older devices need location.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Your location is required for you to follow your child's moves</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Need microphone access for uploading videos and live streaming</string>
 		<key>NSPhotoLibraryUsageDescription</key>
 		<string>This app requires access to the photo library.</string>
 		<key>UIApplicationSupportsIndirectInputEvents</key>

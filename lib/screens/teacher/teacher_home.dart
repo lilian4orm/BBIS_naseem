@@ -1,3 +1,4 @@
+import 'package:BBInaseem/features/streaming/teacher/views/teacher_streaming_main_screen.dart';
 import 'package:BBInaseem/local_database/models/account.dart';
 import 'package:BBInaseem/provider/accounts_provider.dart';
 import 'package:BBInaseem/screens/auth/accounts_screen.dart';
@@ -52,6 +53,12 @@ class _HomePageTeacherState extends State<HomePageTeacher> {
 
   List<QuickActionItem> _getQuickActions() {
     return [
+      QuickActionItem(
+        title: "Live Lessons",
+        icon: Icons.stream,
+        color: const Color(0xFFE91E63),
+        onTap: () => Get.to(() => const TeacherStreamingMainScreen()),
+      ),
       QuickActionItem(
         title: "chat".tr,
         icon: Icons.chat_bubble_outline_rounded,

@@ -10,6 +10,9 @@ const String socketURLSchool = "https://api.lm-uat.com/";
 const String schoolURL = "https://api.lm-uat.com/api/mobile/";
 const String paymentRedirectURL = "https://bbis-iq.com";
 
+// Agora Configuration
+const String agoraAppId = "377c02d8352a4e16bb1e70665a79d4be";
+
 String mainApi = schoolURL;
 String socketURL = socketURLSchool;
 
